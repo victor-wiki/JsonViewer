@@ -229,6 +229,11 @@ namespace JsonViewer
 
                 string value = textInfo.Value ?? text;
 
+                if (value != null)
+                {
+                    value = value.Replace(Environment.NewLine, " ");
+                }
+
                 bool isStringValue = value?.StartsWith("\"") == true;
 
                 e.Graphics.DrawString(value, font, (isStringValue ? this.nodeTextStringValueForeBrush : this.nodeTextDefaultForeBrush), e.Bounds.Left + nameWidth + separatorWidth, e.Bounds.Top);
@@ -384,7 +389,7 @@ namespace JsonViewer
 
                 if (!string.IsNullOrEmpty(word))
                 {
-                    TreeNode node = findChild? this.tvViwer.SelectedNode : this.tvViwer.Nodes[0];
+                    TreeNode node = findChild ? this.tvViwer.SelectedNode : this.tvViwer.Nodes[0];
 
                     TreeNode foundNode = this.FindTreeNode(node, word, matchCase, matchWholeWord);
 
